@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>林西县第二小学教学资源平台 · 首页风格预览</title>
+<style>
+:root{
+  --brand:#2563eb;--brand-d:#1d4ed8;--brand-l:#60a5fa;--violet:#7c3aed;--cyan:#0891b2;--amber:#ea580c;--rose:#db2777;
+  --ink:#0f172a;--ink2:#334155;--muted:#64748b;--line:#e6edfb;--bg:#f4f7ff;--white:#fff;
+  --sh:0 10px 30px rgba(30,64,175,.09);--sh-lg:0 24px 64px rgba(30,64,175,.20);--r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100vh}
+a{text-decoration:none;color:inherit}
+button,input,select{font-family:inherit}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#172b6b 0%,#2563eb 48%,#7c3aed 100%);color:#fff;padding:30px 20px 78px}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none}
+.hero::before{width:520px;height:520px;right:-130px;top:-240px;background:radial-gradient(circle,rgba(255,255,255,.20),transparent 68%)}
+.hero::after{width:380px;height:380px;left:-120px;bottom:-230px;background:radial-gradient(circle,rgba(96,165,250,.35),transparent 70%)}
+.hero .grid{position:absolute;inset:0;opacity:.13;background-image:linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+.hero-in{position:relative;max-width:1200px;margin:0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:16px}
+.logo{width:58px;height:58px;flex:none;border-radius:17px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.12);backdrop-filter:blur(6px)}
+.brand h1{font-size:27px;font-weight:800;letter-spacing:.5px;line-height:1.25}
+.brand p{font-size:13px;opacity:.82;margin-top:6px;letter-spacing:2px}
+.hero-right{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+.chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:7px 14px;font-size:12.5px;backdrop-filter:blur(6px)}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
+.chip.link{cursor:pointer;transition:.2s}.chip.link:hover{background:rgba(255,255,255,.26)}
+.hero-wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:44px;display:block}
+
+/* ---------- 主容器 ---------- */
+.container{max-width:1200px;margin:0 auto;padding:0 20px 56px}
+.search-card{position:relative;z-index:2;margin-top:-48px;background:#fff;border-radius:22px;box-shadow:var(--sh-lg);padding:22px 24px;border:1px solid rgba(230,237,251,.9)}
+.search-box{display:flex;align-items:center;gap:12px;background:#f5f8ff;border:2px solid transparent;border-radius:14px;padding:0 16px;height:58px;transition:.22s}
+.search-box:focus-within{border-color:var(--brand-l);background:#fff;box-shadow:0 0 0 5px rgba(96,165,250,.14)}
+.search-box svg{flex:none;color:var(--brand)}
+.search-box input{flex:1;border:none;background:transparent;outline:none;font-size:15.5px;color:var(--ink);min-width:0}
+.search-box input::placeholder{color:#9aa8c2}
+.clearbtn{border:none;background:#e8eefc;color:var(--muted);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:15px;line-height:1;display:none}
+.clearbtn.show{display:block}
+.stat-row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:18px}
+.stat{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.stat b{font-size:29px;font-weight:800;background:linear-gradient(120deg,var(--brand),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.stat span{font-size:13.5px;color:var(--muted)}
+.filters{display:flex;gap:10px;flex-wrap:wrap}
+.sel{position:relative}
+.sel select{appearance:none;border:1px solid var(--line);background:#fafcff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='3'><path d='M6 9l6 6 6-6'/></svg>") no-repeat right 12px center;border-radius:11px;padding:11px 34px 11px 14px;font-size:13.5px;color:var(--ink2);cursor:pointer;outline:none;min-width:148px;transition:.2s}
+.sel select:hover,.sel select:focus{border-color:var(--brand-l);background-color:#fff}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
+.quick button{border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:999px;padding:7px 15px;font-size:12.5px;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:6px}
+.quick button i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.quick button:hover{transform:translateY(-2px);box-shadow:0 5px 14px rgba(30,64,175,.12)}
+.quick button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.quick button.on i{box-shadow:0 0 0 2px rgba(255,255,255,.4)}
+
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:30px 2px 16px;flex-wrap:wrap}
+.section-head h2{font-size:18px;font-weight:800;display:flex;align-items:center;gap:9px}
+.section-head h2::before{content:"";width:4px;height:18px;border-radius:4px;background:linear-gradient(var(--brand),var(--violet))}
+.section-head span{font-size:13px;color:var(--muted)}
+
+/* ---------- 卡片 ---------- */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 4px 16px rgba(30,64,175,.055);display:flex;flex-direction:column;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;animation:up .45s both}
+.card:hover{transform:translateY(-7px);box-shadow:var(--sh-lg)}
+.card .stripe{height:4px;background:var(--c,#2563eb)}
+.card-in{padding:16px 16px 15px;display:flex;flex-direction:column;gap:11px;flex:1}
+.filehead{display:flex;align-items:center;gap:12px}
+.fileico{position:relative;width:48px;height:56px;flex:none}
+.fileico .ext{position:absolute;left:0;bottom:0;width:100%;text-align:center;font-size:9px;font-weight:800;letter-spacing:.4px;color:#fff;background:var(--fc,#2563eb);border-radius:0 0 5px 5px;padding:2px 0}
+.card .nm{font-size:14.5px;font-weight:700;line-height:1.55;min-height:45px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-all}
+.card .sub{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
+.card .sub .who{display:flex;align-items:center;gap:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.avatar{width:20px;height:20px;flex:none;border-radius:50%;background:linear-gradient(135deg,var(--brand-l),var(--violet));color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tg{font-size:11px;padding:3px 8px;border-radius:6px;background:#f1f5fb;color:#5a6b85;white-space:nowrap}
+.tg.cat{background:var(--bg,#eff4ff);color:var(--c,#2563eb);font-weight:600}
+.ops{display:flex;gap:8px;margin-top:auto;padding-top:4px}
+.btn{flex:1;text-align:center;border:none;border-radius:10px;padding:9px 6px;font-size:12.5px;cursor:pointer;transition:.2s;white-space:nowrap}
+.btn.ghost{background:#f2f6ff;color:var(--brand);border:1px solid #e2ebff}
+.btn.ghost:hover{background:#e5eeff}
+.btn.main{background:linear-gradient(120deg,var(--brand),#4f46e5);color:#fff;box-shadow:0 5px 13px rgba(37,99,235,.26)}
+.btn.main:hover{filter:brightness(1.09);transform:translateY(-1px)}
+.card .badge-video{position:absolute;top:12px;right:12px;background:rgba(219,39,119,.1);color:var(--rose);font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px}
+.empty{grid-column:1/-1;text-align:center;padding:64px 20px;color:var(--muted)}
+.empty svg{opacity:.5;margin-bottom:14px}
+.empty h3{font-size:16px;color:var(--ink2);margin-bottom:6px}
+
+/* ---------- 分页 ---------- */
+.pager{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;margin-top:30px}
+.pager button{min-width:38px;height:38px;padding:0 12px;border:1px solid var(--line);background:#fff;border-radius:11px;cursor:pointer;color:var(--ink2);font-size:13.5px;transition:.18s}
+.pager button:hover:not(:disabled){border-color:var(--brand-l);color:var(--brand)}
+.pager button.on{background:linear-gradient(120deg,var(--brand),#4f46e5);color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(37,99,235,.28)}
+.pager button:disabled{opacity:.4;cursor:not-allowed}
+
+/* ---------- 页脚 ---------- */
+footer{background:linear-gradient(120deg,#111f45,#1e3a8a);color:#c9d8f5;margin-top:20px}
+.foot-in{max-width:1200px;margin:0 auto;padding:36px 20px 24px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+.foot-in h4{color:#fff;font-size:14px;margin-bottom:12px}
+.foot-in p,.foot-in a{font-size:13px;line-height:2;display:block;color:#b9cbed}
+.foot-in a:hover{color:#fff}
+.foot-bot{border-top:1px solid rgba(255,255,255,.12);text-align:center;padding:14px;font-size:12px;color:#8fa5ce}
+
+/* ---------- 弹窗 ---------- */
+.modal{display:none;position:fixed;inset:0;z-index:80;background:rgba(12,24,52,.66);backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:18px}
+.modal.show{display:flex;animation:fade .2s}
+.mbox{width:min(940px,100%);max-height:90vh;background:#fff;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.3);animation:pop .25s}
+.mhead{padding:15px 20px;display:flex;align-items:center;gap:11px;border-bottom:1px solid var(--line)}
+.mhead .mi{width:32px;height:32px;border-radius:9px;background:#eff4ff;color:var(--brand);display:flex;align-items:center;justify-content:center;flex:none}
+.mhead h3{font-size:15px;font-weight:700;flex:1;line-height:1.4}
+.mhead .x{border:none;background:#f2f5fb;color:var(--muted);width:30px;height:30px;border-radius:9px;cursor:pointer;font-size:18px;line-height:1}
+.mbody{padding:18px;overflow:auto;flex:1;background:#f7faff;min-height:180px;display:flex;align-items:center;justify-content:center}
+.mbody>*{width:100%}
+.mbody video{width:100%;max-height:62vh;background:#000;border-radius:12px}
+.mbody audio{width:100%}
+.mbody iframe{width:100%;height:62vh;border:0;border-radius:12px;background:#fff}
+.mbody img{max-width:100%;max-height:62vh;display:block;margin:auto;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.1)}
+.mbody pre{white-space:pre-wrap;word-break:break-all;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;font-size:13.5px;line-height:1.9;color:var(--ink2)}
+.mfoot{padding:13px 20px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+.mfoot .note{margin-right:auto;font-size:12.5px;color:var(--muted)}
+.mfoot .btn{flex:none;padding:10px 20px;font-size:13.5px}
+.hintbox{text-align:center;padding:26px 16px;color:var(--muted);line-height:2.1}
+.hintbox .big{font-size:40px;margin-bottom:8px}
+.hintbox b{color:var(--ink2);font-size:15px}
+.vfb{display:none;position:relative;border-radius:12px;overflow:hidden;background:#0b1226}
+.vfb.show{display:block}
+.vfb:not(.playing) .vfb-art{animation-play-state:paused}
+.vfb-art{height:min(52vh,340px);background:linear-gradient(125deg,#1e3a8a,#7c3aed,#db2777,#2563eb);background-size:300% 300%;animation:hue 9s ease infinite;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;text-align:center;gap:10px}
+.vfb-art h4{font-size:22px;font-weight:800;text-shadow:0 2px 12px rgba(0,0,0,.3)}
+.vfb-art p{font-size:13px;opacity:.85}
+.vfb-ctrl{display:flex;align-items:center;gap:12px;padding:12px 16px;color:#c9d8f5;font-size:12.5px}
+.vfb-ctrl button{min-width:58px;height:32px;padding:0 12px;border-radius:16px;border:none;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;font-size:12px}
+.vfb-bar{flex:1;height:5px;background:rgba(255,255,255,.2);border-radius:9px;overflow:hidden}
+.vfb-bar i{display:block;height:100%;width:0;background:#fff;border-radius:9px}
+.vfb.playing .vfb-bar i{animation:prog 14s linear infinite}
+.vfb.playing .vfb-art{animation-play-state:running}
+
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:#111f45;color:#fff;padding:12px 22px;border-radius:12px;font-size:13.5px;box-shadow:0 12px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.28s;z-index:120;max-width:88vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(10px)}to{opacity:1;transform:none}}
+@keyframes hue{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes prog{from{width:0}to{width:100%}}
+
+@media(max-width:1100px){.cards{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:860px){.cards{grid-template-columns:repeat(2,1fr)}.brand h1{font-size:22px}.foot-in{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.hero{padding:22px 16px 72px}.brand h1{font-size:19px}.brand p{letter-spacing:1px}.logo{width:46px;height:46px}.container{padding:0 14px 40px}.search-card{padding:17px 15px;margin-top:-42px}.stat-row{flex-direction:column;align-items:stretch}.filters{display:grid;grid-template-columns:1fr 1fr}.sel select{min-width:0;width:100%}.cards{grid-template-columns:1fr}.card .nm{min-height:0}.foot-in{grid-template-columns:1fr}.mbody iframe,.mbody video{height:52vh}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="grid"></div>
+  <div class="hero-in">
+    <div class="brand">
+      <div class="logo"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"/><path d="M8 7h8M8 10h5"/></svg></div>
+      <div><h1 id="siteName">林西县第二小学教学资源平台</h1><p>课件 · 教案 · 试卷 · 素材 · 微课　全校教师共享</p></div>
+    </div>
+    <div class="hero-right">
+      <span class="chip" id="modeChip"><span class="dot"></span><span id="modeText">正在连接…</span></span>
+      <a class="chip link" href="admin.html">管理后台</a>
+      <a class="chip link" href="init.html">系统初始化</a>
+    </div>
+  </div>
+  <svg class="hero-wave" viewBox="0 0 1440 44" preserveAspectRatio="none"><path fill="#f4f7ff" d="M0 24c180 22 360 22 540 10s360-30 540-20 240 24 360 30v0H0z"/></svg>
+</header>
+
+<main class="container">
+  <section class="search-card">
+    <div class="search-box">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input id="q" type="search" placeholder="搜索资源名称、分享人、学科或分类（输入即过滤）" autocomplete="off">
+      <button class="clearbtn" id="clearQ" title="清空">×</button>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><b id="totalNum">0</b><span>库内资源总数（份）</span></div>
+      <div class="filters">
+        <div class="sel"><select id="fCat"><option value="">全部资源分类</option></select></div>
+        <div class="sel"><select id="fGrade"><option value="">全部年级</option></select></div>
+        <div class="sel"><select id="fSubject"><option value="">全部学科</option></select></div>
+      </div>
+    </div>
+    <div class="quick" id="quick"></div>
+  </section>
+
+  <div class="section-head"><h2>资源列表</h2><span id="resultInfo">—</span></div>
+  <div class="cards" id="cards"></div>
+  <div class="pager" id="pager"></div>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div><h4>林西县第二小学教学资源平台</h4><p>面向全校教师的教学资源共享平台，支持课件、教案、试卷、素材与微课的浏览、预览与下载。</p></div>
+    <div><h4>页脚链接</h4><div id="footLinks"><a href="#">学校官网</a><a href="#">教务通知</a></div></div>
+    <div><h4>联系我们</h4><p id="footPhone">联系电话：000-0000-0000</p><p>工作日 08:00 - 17:30</p></div>
+  </div>
+  <div class="foot-bot">© 2026 林西县第二小学教学资源平台 · 内部使用</div>
+</footer>
+
+<div class="modal" id="modal"><div class="mbox">
+  <div class="mhead"><div class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><h3 id="mTitle">预览</h3><button class="x" onclick="closeModal()">×</button></div>
+  <div class="mbody" id="mBody"></div>
+  <div class="mfoot"><span class="note" id="mNote"></span><button class="btn ghost" onclick="closeModal()">关闭</button><button class="btn main" id="mDown">下载该资源</button></div>
+</div></div>
+<div id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CAT_COLOR = {'课件':'#2563eb','教案':'#7c3aed','试卷':'#ea580c','素材':'#0891b2','微课':'#db2777'};
+const CAT_BG    = {'课件':'#eaf1ff','教案':'#f2ecff','试卷':'#fff0e6','素材':'#e6f7fb','微课':'#fdeaf3'};
+const SUBJECTS=['语文','数学','英语','科学','道德与法治','音乐','美术','体育'];
+const GRADES=['一年级','二年级','三年级','四年级','五年级','六年级'];
+const CATS=['课件','教案','试卷','素材','微课'];
+const TYPES=['pdf','svg','txt','md','csv','docx','zip','mp3'];
+const MDN_MP4='https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
+const MDN_WEBM='https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm';
+
+let DEMO=false, DATA=[], CURRENT=[], OPTIONS={cat:[],grade:[],subject:[]}, ALL_TOTAL=0;
+let S={page:1,pages:0,total:0,q:'',cat:'',grade:'',subject:'',timer:null};
+
+/* ---------- 演示数据（无后端时所有按钮仍可用） ---------- */
+function buildDemo(){
+  const a=[];
+  for(let i=1;i<=30;i++){
+    const isVideo=i<=8;
+    const ext=isVideo?(i%2?'mp4':'webm'):TYPES[(i-9)%TYPES.length];
+    const cat=isVideo?'微课':CATS[(i-9)%4];
+    const grade=GRADES[(i-1)%6], subject=SUBJECTS[(i-1)%8];
+    const name=(isVideo?'微课视频':cat)+' · '+subject+grade+' 演示 '+String(i).padStart(2,'0');
+    const size=isVideo?0:(40960+i*3721);
+    a.push({
+      id:'demo_'+i, name, sharer:['王老师','李老师','张老师','赵老师','陈老师'][i%5],
+      category:cat, grade, subject, categoryId:cat, gradeId:grade, subjectId:subject,
+      ext, fileName:name+'.'+ext, size, sizeText:isVideo?'在线示例':fmtSize(size),
+      createdAt:'2026-11-0'+((i%9)+1)+' 09:'+String(10+i%48).padStart(2,'0'),
+      isVideo, previewType:isVideo?'video':previewType(ext), externalUrl:isVideo?(i%2?MDN_MP4:MDN_WEBM):'',
+      downloads:i%7, demo:true
+    });
+  }
+  return a;
+}
+function previewType(ext){
+  if(ext==='pdf')return 'pdf';
+  if(['svg','png','jpg','jpeg','gif','webp'].includes(ext))return 'image';
+  if(['txt','md','csv','log','json'].includes(ext))return 'text';
+  if(['mp3','wav','ogg'].includes(ext))return 'audio';
+  return 'none';
+}
+function fmtSize(b){if(!b)return '—';if(b>=1073741824)return (b/1073741824).toFixed(2)+' GB';if(b>=1048576)return (b/1048576).toFixed(2)+' MB';if(b>=1024)return (b/1024).toFixed(1)+' KB';return b+' B';}
+
+/* ---------- 启动：先试后端，失败自动进入演示模式 ---------- */
+async function boot(){
+  try{
+    const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),1600);
+    const res=await fetch('api/meta',{signal:ctl.signal}); clearTimeout(t);
+    if(!res.ok) throw new Error('no api');
+    const m=await res.json();
+    if(!m.ok||!m.initialized) throw new Error('not ready');
+    DEMO=false;
+    OPTIONS={
+      cat:(m.categories||[]).map(x=>({v:x.id,l:x.name})),
+      grade:(m.grades||[]).map(x=>({v:x.id,l:x.name})),
+      subject:(m.subjects||[]).map(x=>({v:x.id,l:x.name}))
+    };
+    site(m.site||{});
+    ALL_TOTAL=m.total||0;
+    $('modeChip').innerHTML='<span class="dot"></span>已连接后端';
+    fillSelects(); buildQuick(); await load();
+  }catch(e){
+    DEMO=true; DATA=buildDemo(); ALL_TOTAL=DATA.length;
+    OPTIONS={cat:CATS.map(x=>({v:x,l:x})),grade:GRADES.map(x=>({v:x,l:x})),subject:SUBJECTS.map(x=>({v:x,l:x}))};
+    site({name:'林西县第二小学教学资源平台',footer_links:'学校官网|https://example.com\n教务通知|https://example.com/news',contact_phone:'000-0000-0000'});
+    $('modeChip').innerHTML='<span class="dot"></span>演示模式 · 内置示例数据';
+    fillSelects(); buildQuick(); await load();
+    toast('当前为演示模式：搜索、筛选、分页、预览、下载均可体验');
+  }
+}
+function site(s){
+  if(s.name){$('siteName').textContent=s.name;document.title=s.name+' · 首页风格预览';}
+  const links=String(s.footer_links||'').split('\n').map(x=>x.trim()).filter(Boolean);
+  $('footLinks').innerHTML=links.length?links.map(x=>{const p=x.split('|');return p.length>1?'<a href="'+esc(p.slice(1).join('|').trim())+'" target="_blank" rel="noopener">'+esc(p[0].trim())+'</a>':'<span>'+esc(x)+'</span>';}).join(''):'<a href="#">页脚链接待配置</a>';
+  $('footPhone').textContent='联系电话：'+(s.contact_phone||'000-0000-0000');
+}
+function fillSelects(){
+  [['fCat',OPTIONS.cat],['fGrade',OPTIONS.grade],['fSubject',OPTIONS.subject]].forEach(([id,arr])=>{
+    $(id).innerHTML='<option value="">'+$(id).options[0].text+'</option>'+arr.map(x=>'<option value="'+esc(x.v)+'">'+esc(x.l)+'</option>').join('');
+  });
+}
+function buildQuick(){
+  const list=OPTIONS.cat.length?OPTIONS.cat:CATS.map(x=>({v:x,l:x}));
+  $('quick').innerHTML='<span style="font-size:12.5px;color:var(--muted);align-self:center;margin-right:2px">快捷筛选</span>'
+    +list.map(x=>'<button data-c="'+esc(x.v)+'" onclick="quickCat(\''+esc(x.v)+'\')"><i style="background:'+(CAT_COLOR[x.l]||'#2563eb')+'"></i>'+esc(x.l)+'</button>').join('')
+    +'<button data-c="" onclick="quickCat(\'\')">全部</button>';
+  syncQuick();
+}
+function syncQuick(){ document.querySelectorAll('#quick button[data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c===S.cat)); }
+function quickCat(c){ S.cat=c; $('fCat').value=c; S.page=1; syncQuick(); load(); }
+
+/* ---------- 数据加载（真实 / 演示两套） ---------- */
+async function load(){
+  const size=window.innerWidth<768?4:8;
+  if(!DEMO){
+    const p=new URLSearchParams({page:S.page,page_size:size});
+    if(S.q)p.set('q',S.q); if(S.cat)p.set('category',S.cat); if(S.grade)p.set('grade',S.grade); if(S.subject)p.set('subject',S.subject);
+    try{
+      const d=await fetch('api/resources?'+p.toString()).then(r=>r.json());
+      CURRENT=(d.list||[]).map(x=>({...x,
+        categoryId:x.category_id||'',gradeId:x.grade_id||'',subjectId:x.subject_id||'',
+        ext:x.file_ext,fileName:x.file_name,sizeText:x.file_size_text,createdAt:x.created_at,
+        previewType:x.preview_type,externalUrl:x.external_url||'',downloads:0,demo:false}));
+      S.total=d.total||0;S.pages=d.pages||0;S.page=d.page||1;
+    }catch(e){ CURRENT=[];S.total=0;S.pages=0; }
+  }else{
+    const q=S.q.toLowerCase();
+    const list=DATA.filter(r=>(!q||[r.name,r.sharer,r.subject,r.category].join(' ').toLowerCase().includes(q))
+      &&(!S.cat||r.categoryId===S.cat)&&(!S.grade||r.gradeId===S.grade)&&(!S.subject||r.subjectId===S.subject));
+    S.total=list.length;S.pages=Math.ceil(list.length/size);
+    if(S.pages>0&&S.page>S.pages)S.page=S.pages;
+    CURRENT=list.slice((S.page-1)*size,S.page*size);
+  }
+  $('totalNum').textContent=ALL_TOTAL;
+  $('resultInfo').textContent=S.total?('共 '+S.total+' 份 · 第 '+S.page+'/'+Math.max(1,S.pages)+' 页'):'暂无匹配资源';
+  renderCards(); renderPager();
+}
+
+/* ---------- 渲染 ---------- */
+function fileSvg(r){
+  const ext=r.ext||'file';
+  const map={pdf:['#e74c3c','PDF'],doc:['#2b579a','DOC'],docx:['#2b579a','DOC'],xls:['#1e7145','XLS'],xlsx:['#1e7145','XLS'],ppt:['#d24726','PPT'],pptx:['#d24726','PPT'],
+    mp4:['#db2777','MP4'],webm:['#db2777','WEBM'],mkv:['#db2777','MKV'],mov:['#db2777','MOV'],
+    mp3:['#f59e0b','MP3'],wav:['#f59e0b','WAV'],png:['#0891b2','PNG'],jpg:['#0891b2','JPG'],svg:['#0891b2','SVG'],gif:['#0891b2','GIF'],
+    txt:['#64748b','TXT'],md:['#64748b','MD'],csv:['#64748b','CSV'],zip:['#94a3b8','ZIP'],'7z':['#94a3b8','7Z']};
+  const [c,label]=map[ext]||['#94a3b8','FILE'];
+  return '<div class="fileico" style="--fc:'+c+'"><svg viewBox="0 0 48 56" width="48" height="56" xmlns="http://www.w3.org/2000/svg"><path d="M4 3h27l13 13v37H4z" fill="'+c+'" opacity=".12"/><path d="M4 3h27l13 13H31V3z" fill="'+c+'" opacity=".32"/><path d="M4 3h27l13 13v37H4z" fill="none" stroke="'+c+'" stroke-width="2" stroke-linejoin="round"/><text x="24" y="33" fill="'+c+'" font-size="11" font-weight="800" font-family="sans-serif" text-anchor="middle">'+label.slice(0,4)+'</text></svg><span class="ext">'+esc(ext.toUpperCase())+'</span></div>';
+}
+function renderCards(){
+  const box=$('cards');
+  if(!CURRENT.length){
+    box.innerHTML='<div class="empty"><svg width="66" height="66" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.3"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><h3>没有找到符合条件的资源</h3><p>试试换个关键词，或清空筛选条件</p><p style="margin-top:14px"><button class="btn ghost" style="max-width:150px;margin:auto" onclick="resetAll()">清空筛选</button></p></div>';
+    return;
+  }
+  box.innerHTML=CURRENT.map((r,i)=>{
+    const c=CAT_COLOR[r.category]||'#2563eb', bg=CAT_BG[r.category]||'#eff4ff';
+    return '<article class="card" style="--c:'+c+';--bg:'+bg+';animation-delay:'+(i*35)+'ms">'
+      +'<div class="stripe"></div>'+(r.isVideo?'<span class="badge-video">视频</span>':'')
+      +'<div class="card-in"><div class="filehead">'+fileSvg(r)+'<div style="min-width:0"><div style="font-size:11.5px;color:var(--muted);margin-bottom:4px">'+esc(r.ext.toUpperCase())+' 文件</div><div style="font-size:12px;color:var(--ink2);font-weight:600">'+esc(r.sizeText)+'</div></div></div>'
+      +'<div class="nm" title="'+esc(r.name)+'">'+esc(r.name)+'</div>'
+      +'<div class="sub"><span class="who"><span class="avatar">'+esc((r.sharer||'师').slice(0,1))+'</span>'+esc(r.sharer)+'</span><span>'+esc(r.createdAt.slice(5,10))+'</span></div>'
+      +'<div class="tags"><span class="tg">'+esc(r.grade)+'</span><span class="tg">'+esc(r.subject)+'</span><span class="tg cat">'+esc(r.category)+'</span></div>'
+      +'<div class="ops"><button class="btn ghost" onclick="openPreview(\''+esc(r.id)+'\')">'+(r.isVideo?'播放预览':'在线预览')+'</button>'
+      +'<button class="btn main" onclick="downloadRes(\''+esc(r.id)+'\')">下载资源</button></div></div></article>';
+  }).join('');
+}
+function renderPager(){
+  const pg=S.pages,cur=S.page,el=$('pager');
+  if(pg<=1){el.innerHTML=pg===1?'<button class="on">1</button>':'';return;}
+  let s=Math.max(1,cur-2),e=s+4;if(e>pg){e=pg;s=Math.max(1,e-4);}
+  let h='<button onclick="goPage('+(cur-1)+')" '+(cur<=1?'disabled':'')+'>上一页</button>';
+  for(let i=s;i<=e;i++)h+='<button class="'+(i===cur?'on':'')+'" onclick="goPage('+i+')">'+i+'</button>';
+  h+='<button onclick="goPage('+(cur+1)+')" '+(cur>=pg?'disabled':'')+'>下一页</button>';
+  el.innerHTML=h;
+}
+function goPage(n){if(n<1||n>S.pages||n===S.page)return;S.page=n;load();window.scrollTo({top:280,behavior:'smooth'});}
+function resetAll(){S={...S,q:'',cat:'',grade:'',subject:'',page:1};$('q').value='';$('fCat').value='';$('fGrade').value='';$('fSubject').value='';$('clearQ').classList.remove('show');syncQuick();load();}
+
+/* ---------- 演示文件生成（预览 / 下载都真实可用） ---------- */
+function svgText(r){
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="460" viewBox="0 0 800 460">'
+    +'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>'
+    +'<rect width="800" height="460" rx="18" fill="url(#g)"/><circle cx="680" cy="80" r="120" fill="#fff" opacity=".08"/><circle cx="100" cy="400" r="150" fill="#fff" opacity=".06"/>'
+    +'<text x="60" y="150" fill="#fff" font-size="17" font-family="sans-serif" opacity=".8">林西县第二小学教学资源平台 · 演示资源</text>'
+    +'<text x="60" y="220" fill="#fff" font-size="30" font-weight="bold" font-family="sans-serif">'+esc(r.category)+' / '+esc(r.subject)+'</text>'
+    +'<text x="60" y="270" fill="#e5edff" font-size="19" font-family="sans-serif">'+esc(r.grade)+' · '+esc(r.sharer)+'</text>'
+    +'<text x="60" y="360" fill="#fff" font-size="15" font-family="sans-serif" opacity=".85">这是一张演示图片，用于体验非视频类文件在线预览</text>'
+    +'<text x="60" y="392" fill="#fff" font-size="13" font-family="sans-serif" opacity=".6">'+esc(r.fileName)+'</text></svg>';
+}
+function textContent(r){
+  return r.name+'\n\n林西县第二小学教学资源平台 · 演示资源\n'
+    +'------------------------------------------\n分享人：'+r.sharer+'\n年级：'+r.grade+'　学科：'+r.subject+'\n分类：'+r.category+'　格式：'+r.ext.toUpperCase()+'\n上传时间：'+r.createdAt+'\n\n'
+    +'这是一份用于体验「非视频类文件在线预览」的演示内容。\n正式部署后，前台会展示真实上传的课件、教案、试卷等资源。\n\n'
+    +'平台功能：即时搜索、三栏联动筛选、分页浏览、在线预览、下载计数。\n';
+}
+function pdfText(r){
+  const raw=String(r.name).replace(/[^\x20-\x7E]/g,'').trim();
+  const title=(raw.length>6?raw:'Teaching Resource Demo').slice(0,42).replace(/[\\()]/g,'\\$&');
+  const content='BT /F1 16 Tf 50 770 Td ('+title+') Tj ET';
+  const objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>',
+    '<< /Length '+content.length+' >>\nstream\n'+content+'\nendstream','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'];
+  let pdf='%PDF-1.4\n',offs=[];
+  objs.forEach((o,i)=>{offs.push(pdf.length);pdf+=(i+1)+' 0 obj\n'+o+'\nendobj\n';});
+  const xref=pdf.length;
+  pdf+='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n';
+  offs.forEach(o=>pdf+=String(o).padStart(10,'0')+' 00000 n \n');
+  pdf+='trailer\n<< /Size '+(objs.length+1)+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF';
+  return pdf;
+}
+function wavBlob(){
+  const rate=8000,n=rate,buf=new ArrayBuffer(44+n*2),v=new DataView(buf);
+  const ws=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
+  ws(0,'RIFF');v.setUint32(4,36+n*2,true);ws(8,'WAVE');ws(12,'fmt ');v.setUint32(16,16,true);
+  v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);
+  v.setUint16(32,2,true);v.setUint16(34,16,true);ws(36,'data');v.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++){const env=Math.min(1,i/800,(n-i)/800);v.setInt16(44+i*2,Math.sin(2*Math.PI*440*i/rate)*0.22*env*32767,true);}
+  return new Blob([buf],{type:'audio/wav'});
+}
+function demoBlob(r){
+  switch(r.previewType){
+    case 'image': return new Blob([svgText(r)],{type:'image/svg+xml;charset=utf-8'});
+    case 'pdf':   return new Blob([pdfText(r)],{type:'application/pdf'});
+    case 'audio': return wavBlob();
+    case 'text':  return new Blob([textContent(r)],{type:'text/plain;charset=utf-8'});
+    default:      return new Blob(['[演示占位文件]\n\n'+textContent(r)+'\n该格式暂不支持在线预览，正式部署后可在本地打开真实文件。\n'],{type:'text/plain;charset=utf-8'});
+  }
+}
+function blobUrl(blob){return URL.createObjectURL(blob);}
+
+/* ---------- 预览弹窗 ---------- */
+function findRes(id){return CURRENT.find(x=>x.id===id)||DATA.find(x=>x.id===id)||null;}
+function openPreview(id){
+  const r=findRes(id); if(!r){toast('未找到该资源');return;}
+  $('mTitle').textContent=r.name;
+  $('mNote').textContent=r.demo?('演示模式 · '+(r.previewType==='none'?'该格式暂不支持在线预览':'内容由本地实时生成')):'在线预览不计入下载次数';
+  $('mDown').textContent=r.isVideo?'下载该视频':'下载该资源';
+  $('mDown').onclick=()=>downloadRes(id);
+  const b=$('mBody'); b.innerHTML='';
+  if(r.isVideo){
+    if(r.demo){
+      b.innerHTML='<div><video id="vEl" controls autoplay playsinline src="'+esc(r.externalUrl)+'" onerror="videoFail()"></video>'
+        +'<div class="vfb playing" id="vFallback"><div class="vfb-art"><h4>微课视频 · 演示预览</h4><p>'+esc(r.grade)+' · '+esc(r.subject)+' · '+esc(r.sharer)+'</p></div>'
+        +'<div class="vfb-ctrl"><button id="fakeBtn" onclick="toggleFake()">暂停</button><div class="vfb-bar"><i></i></div><span>离线演示画面（可播放 / 暂停）</span></div></div></div>';
+      setTimeout(()=>{const v=$('vEl');if(v&&v.readyState<2)videoFail();},2500);
+    }else{
+      b.innerHTML='<video controls autoplay playsinline src="'+esc(r.externalUrl||('api/files/'+encodeURIComponent(r.id)))+'">浏览器不支持视频播放</video>';
+    }
+  }else if(!r.demo){
+    if(r.previewType==='none') b.innerHTML=hintHtml();
+    else if(r.previewType==='pdf') b.innerHTML='<iframe src="api/preview/'+encodeURIComponent(r.id)+'"></iframe>';
+    else if(r.previewType==='image') b.innerHTML='<img src="api/preview/'+encodeURIComponent(r.id)+'" alt="预览">';
+    else if(r.previewType==='audio') b.innerHTML='<audio controls src="api/preview/'+encodeURIComponent(r.id)+'"></audio>';
+    else b.innerHTML='<pre>正在加载…</pre>',fetch('api/preview/'+encodeURIComponent(r.id)).then(x=>x.text()).then(t=>b.innerHTML='<pre>'+esc(t)+'</pre>');
+  }else{
+    const u=blobUrl(demoBlob(r));
+    if(r.previewType==='pdf') b.innerHTML='<iframe src="'+u+'"></iframe>';
+    else if(r.previewType==='image') b.innerHTML='<img src="'+u+'" alt="预览">';
+    else if(r.previewType==='audio') b.innerHTML='<audio controls src="'+u+'"></audio>';
+    else if(r.previewType==='text') b.innerHTML='<pre>'+esc(textContent(r))+'</pre>';
+    else b.innerHTML=hintHtml();
+  }
+  $('modal').classList.add('show');
+}
+function hintHtml(){return '<div class="hintbox"><div class="big"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.4"><path d="M6 2h8l5 5v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z"/><path d="M14 2v5h5M8 13h8M8 17h5"/></svg></div><b>该格式暂不支持在线预览</b><br>支持预览：PDF、图片、纯文本、音频、视频。<br>请点击右下角「下载该资源」在本地打开。</div>';}
+function videoFail(){const v=$('vEl'),f=$('vFallback');if(v)v.style.display='none';if(f)f.classList.add('show');}
+function toggleFake(){const f=$('vFallback');if(!f)return;const on=f.classList.toggle('playing');$('fakeBtn').textContent=on?'暂停':'播放';f.querySelector('.vfb-bar i').style.animationPlayState=on?'running':'paused';}
+function closeModal(){$('modal').classList.remove('show');const v=$('mBody').querySelector('video,audio');if(v)try{v.pause();}catch(e){} $('mBody').innerHTML='';}
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+/* ---------- 下载（演示模式真实生成文件） ---------- */
+function downloadRes(id){
+  const r=findRes(id); if(!r)return;
+  if(!r.demo){location.href='api/download/'+encodeURIComponent(id);return;}
+  if(r.isVideo){
+    toast('演示视频为在线示例，已打开源地址（正式部署后可直接下载真实文件）');
+    window.open(r.externalUrl,'_blank','noopener');
+    r.downloads++;return;
+  }
+  const a=document.createElement('a');
+  a.href=blobUrl(demoBlob(r));
+  a.download=r.fileName;
+  document.body.appendChild(a);a.click();a.remove();
+  r.downloads++;
+  toast('演示下载已开始：'+r.fileName+'（下载计数 +1，仅后台可见）');
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+
+/* ---------- 事件 ---------- */
+let toastTimer=null;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3200);}
+$('q').addEventListener('input',e=>{S.q=e.target.value.trim();$('clearQ').classList.toggle('show',!!S.q);clearTimeout(S.timer);S.timer=setTimeout(()=>{S.page=1;load();},170);});
+$('clearQ').addEventListener('click',()=>{$('q').value='';S.q='';$('clearQ').classList.remove('show');S.page=1;load();});
+[['fCat','cat'],['fGrade','grade'],['fSubject','subject']].forEach(([id,k])=>$(id).addEventListener('change',e=>{S[k]=e.target.value;S.page=1;if(k==='cat')syncQuick();load();}));
+window.addEventListener('resize',()=>{S.page=1;load();});
+boot();
+</script>
+</body>
+</html>

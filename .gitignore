@@ -1,0 +1,27 @@
+# 运行时生成（含数据库密码与 secret_key，禁止入库）
+config.json
+/install.lock
+
+# 运行时资源文件（体积大且为用户数据）
+storage/files/*
+storage/chunks/*
+!storage/.gitkeep
+!storage/files/.gitkeep
+!storage/chunks/.gitkeep
+
+# 部署包与备份
+*.zip
+*.sql
+*.bak
+*.old
+
+# Python 自检缓存
+__pycache__/
+*.py[cod]
+
+# 编辑器与系统文件
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>系统初始化 · 林西县第二小学教学资源平台</title>
+<style>
+
+:root{--brand:#2563eb;--brand-l:#60a5fa;--violet:#7c3aed;--ink:#0f172a;--ink2:#334155;--muted:#64748b;--line:#e6edfb;--bg:#f4f7ff;--sh:0 10px 30px rgba(30,64,175,.09);--sh-lg:0 24px 64px rgba(30,64,175,.20)}
+*{box-sizing:border-box;margin:0;padding:0}
+button,input,select,textarea{font-family:inherit}
+body{font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100vh}
+.top{position:relative;overflow:hidden;background:linear-gradient(125deg,#172b6b 0%,#2563eb 48%,#7c3aed 100%);color:#fff;padding:32px 18px 40px;text-align:center}
+.top::before{content:"";position:absolute;width:420px;height:420px;right:-90px;top:-250px;background:radial-gradient(circle,rgba(255,255,255,.2),transparent 68%);pointer-events:none}
+.top::after{content:"";position:absolute;inset:0;opacity:.12;background-image:linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px);background-size:40px 40px;mask-image:linear-gradient(to bottom,#000,transparent);pointer-events:none}
+.top h1,.top p{position:relative;z-index:1}
+.top h1{font-size:24px;font-weight:800;letter-spacing:.5px}
+.top p{margin-top:8px;font-size:13px;opacity:.86;letter-spacing:1px}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 50px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);padding:22px;margin-bottom:16px}
+.card h2{font-size:16px;color:var(--brand);margin-bottom:15px;padding-bottom:11px;border-bottom:1px solid var(--line);font-weight:800}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form label{display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--muted)}
+.form .full{grid-column:1/-1}
+input,select,textarea{padding:11px 13px;border:1px solid var(--line);border-radius:10px;font-size:14px;outline:none;background:#f6f9ff;color:var(--ink);width:100%;transition:.2s}
+input:focus,select:focus,textarea:focus{border-color:var(--brand-l);background:#fff;box-shadow:0 0 0 4px rgba(96,165,250,.14)}
+textarea{min-height:78px;resize:vertical}
+.pwd-wrap{position:relative}.pwd-wrap input{padding-right:68px}
+.pwd-wrap button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:none;background:#e8efff;color:var(--brand);border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;width:auto}
+.tip{font-size:12.5px;color:var(--muted);line-height:1.9;margin-top:12px}
+.btn{border:none;border-radius:11px;padding:12px 22px;background:linear-gradient(120deg,var(--brand),#4f46e5);color:#fff;font-size:14.5px;cursor:pointer;text-decoration:none;display:inline-block;box-shadow:0 6px 15px rgba(37,99,235,.26);transition:.2s}
+.btn:hover{filter:brightness(1.09);transform:translateY(-1px)}
+.btn.ghost{background:#f2f6ff;color:var(--brand);border:1px solid #e2ebff;box-shadow:none}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.notice{padding:13px 16px;border-radius:12px;background:#fff7e6;color:#a05a00;font-size:13.5px;margin-bottom:16px;display:none;border:1px solid #f7dfae}
+.notice.ok{background:#eaf8ee;color:#1a7a3c;border-color:#bfe8cd}
+.notice a{color:inherit;text-decoration:underline}
+.modal{display:none;position:fixed;inset:0;background:rgba(12,24,52,.66);backdrop-filter:blur(7px);z-index:99;align-items:center;justify-content:center;padding:16px}
+.modal.show{display:flex;animation:fade .2s}
+.mbox{background:#fff;border-radius:20px;width:min(760px,100%);max-height:90vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.3);animation:pop .25s}
+.mhead{padding:15px 20px;border-bottom:1px solid var(--line);font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.mhead .x{cursor:pointer;font-size:20px;color:var(--muted)}
+.mbody{padding:18px 20px;overflow:auto;flex:1;background:#f7faff}
+.mfoot{padding:13px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;background:#fff}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:9px 12px;font-size:14px;line-height:1.8}
+.kv .k{color:var(--muted)}
+.badge{display:inline-block;padding:4px 14px;border-radius:999px;font-size:13px;font-weight:800;margin-bottom:16px}
+.badge.ok{background:#e3f6e9;color:#1a7a3c}.badge.bad{background:#fdeaea;color:#c0392b}
+.errbox{background:#fff;border:1px solid #f3c7c7;border-radius:11px;padding:13px;margin-top:14px;font-size:13px;color:#a33;word-break:break-all;line-height:1.9}
+.steps{list-style:none;margin-bottom:15px}
+.steps li{display:flex;align-items:center;gap:10px;padding:8px 11px;border:1px solid var(--line);border-radius:10px;font-size:13.5px;margin-bottom:6px;background:#fff}
+.steps li .dot{width:21px;height:21px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;background:#c3ccd9}
+.steps li.run .dot{background:var(--brand-l)}.steps li.ok .dot{background:#27ae60}.steps li.fail .dot{background:#e35d5d}
+.steps li .st{margin-left:auto;font-size:12px;color:var(--muted)}
+.tables{background:#fff;border:1px solid var(--line);border-radius:11px;padding:13px;margin-bottom:15px;font-size:13px}
+.tables b{display:block;margin-bottom:9px;color:var(--brand)}
+.tables span{display:inline-block;background:#edf4ff;color:var(--brand);border-radius:7px;padding:4px 10px;margin:0 6px 6px 0}
+.log{background:#101c30;color:#c8e0ff;border-radius:11px;padding:13px;font:12.5px/1.85 Consolas,Monaco,monospace;height:210px;overflow:auto;white-space:pre-wrap;word-break:break-all}
+.log .e{color:#ff9b9b}.log .s{color:#8ce99a}
+.entries{display:flex;gap:10px;flex-wrap:wrap}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(10px)}to{opacity:1;transform:none}}
+@media(max-width:640px){.form{grid-template-columns:1fr}.kv{grid-template-columns:100px 1fr}.top h1{font-size:20px}}
+
+</style>
+</head>
+<body>
+
+<header class="top"><h1>系统初始化</h1><p>林西县第二小学教学资源平台 · PHP + MySQL 版</p></header>
+
+<div class="wrap">
+  <div class="notice" id="notice"></div>
+
+  <div class="card">
+    <h2>一、数据库连接信息（6 项）</h2>
+    <div class="form">
+      <label>数据库主机<input type="text" id="db_host" value="127.0.0.1" autocomplete="off"></label>
+      <label>端口<input type="text" id="db_port" value="3306" autocomplete="off"></label>
+      <label>库名<input type="text" id="db_name" placeholder="例如 lx2_resource" autocomplete="off"></label>
+      <label>字符集<select id="db_charset"><option value="utf8mb4">utf8mb4</option><option value="utf8">utf8</option></select></label>
+      <label>用户名<input type="text" id="db_user" autocomplete="off"></label>
+      <label>密码<div class="pwd-wrap"><input type="password" id="db_pass" autocomplete="off"><button type="button" onclick="togglePwd()">显示</button></div></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>二、站点信息（3 项）</h2>
+    <div class="form">
+      <label class="full">平台名称<input type="text" id="site_name" value="林西县第二小学教学资源平台"></label>
+      <label class="full">页脚链接条目（每行一条，格式：名称|链接；不带链接时按纯文本显示）<textarea id="footer_links" placeholder="学校官网|https://example.com&#10;教务处|https://example.com/jwc"></textarea></label>
+      <label class="full">联系电话<input type="text" id="contact_phone" placeholder="例如 0476-0000000"></label>
+    </div>
+    <p class="tip">以上 9 项均由页面填写，不写死在后端配置里。填写完成后先「测试数据库连接」，测试通过才能「开始初始化」。</p>
+  </div>
+
+  <div class="card">
+    <h2>三、执行</h2>
+    <div class="actions">
+      <button class="btn ghost" id="testBtn" onclick="testConn()">测试数据库连接</button>
+      <button class="btn" id="initBtn" onclick="runInit()" disabled>开始初始化</button>
+      <span id="stateText" style="font-size:13px;color:var(--muted)">尚未测试连接</span>
+    </div>
+    <p class="tip">初始化内容：环境检测 → 连接/创建数据库 → 创建 5 张表 → 写入 30 条演示资源（含 8 条视频）→ 写入 config.json → 完成。所有检测与操作信息都在弹窗内实时展示。</p>
+  </div>
+</div>
+
+<div class="modal" id="modal"><div class="mbox">
+  <div class="mhead"><span id="mTitle">提示</span><span class="x" onclick="closeModal()">×</span></div>
+  <div class="mbody" id="mBody"></div>
+  <div class="mfoot" id="mFoot"></div>
+</div></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const post = (p,obj) => fetch(p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(obj)})
+  .then(async r=>{ const ct=((r.headers&&r.headers.get&&r.headers.get('content-type'))||'').toLowerCase();
+    if(!r.ok||!ct.includes('json')) throw new Error('后端接口未就绪（HTTP '+r.status+'）：请确认已上传部署包、配置 Nginx 伪静态与 PHP 8.x');
+    return r.json(); });
+let TABLES=[], STEPS={}, initRunning=false;
+
+function collect(){
+  return {
+    db_host:$('db_host').value.trim(), db_port:$('db_port').value.trim(), db_name:$('db_name').value.trim(),
+    db_charset:$('db_charset').value, db_user:$('db_user').value.trim(), db_pass:$('db_pass').value,
+    site_name:$('site_name').value.trim(), footer_links:$('footer_links').value, contact_phone:$('contact_phone').value.trim()
+  };
+}
+function validate(){
+  const c=collect();
+  for(const [k,label] of [['db_host','数据库主机'],['db_port','端口'],['db_name','库名'],['db_user','用户名']]){
+    if(!c[k]) { alert('请填写「'+label+'」'); return false; }
+  }
+  return true;
+}
+function togglePwd(){ const p=$('db_pass'); const b=p.nextElementSibling; if(p.type==='password'){p.type='text';b.textContent='隐藏';}else{p.type='password';b.textContent='显示';} }
+function modal(title,body,foot){ $('mTitle').textContent=title; $('mBody').innerHTML=body; $('mFoot').innerHTML=foot; $('modal').classList.add('show'); }
+function closeModal(){ if(initRunning) return; $('modal').classList.remove('show'); }
+$('modal').addEventListener('click',e=>{ if(e.target.id==='modal') closeModal(); });
+
+/* U3：测试数据库连接结果以弹窗呈现；测试失败禁用开始初始化 */
+async function testConn(){
+  if(!validate()) return;
+  $('stateText').textContent='正在测试连接…'; $('testBtn').disabled=true;
+  try{
+    const d=await post('api/init/test',collect());
+    $('initBtn').disabled = !d.connected;
+    $('stateText').textContent = d.connected ? '连接测试通过，可以开始初始化' : '连接测试失败，请修改配置后重试';
+    if(d.connected){
+      modal('数据库连接结果',
+        '<div class="badge ok">连接成功</div><div class="kv">'
+        +'<span class="k">连接状态</span><span>数据库连接成功</span>'
+        +'<span class="k">MySQL 版本</span><span>'+esc(d.server_version||'—')+'</span>'
+        +'<span class="k">目标库名</span><span>'+esc(d.database||'—')+(d.database_exists?'（已存在）':'（将自动创建）')+'</span>'
+        +'<span class="k">字符集</span><span>'+esc(d.charset||'—')+'</span>'
+        +'<span class="k">连接耗时</span><span>'+esc(d.elapsed_ms)+' ms</span>'
+        +'<span class="k">说明</span><span>'+esc(d.message||'')+'</span></div>',
+        '<button class="btn ghost" onclick="closeModal()">返回修改配置</button><button class="btn" onclick="closeModal();runInit()">开始初始化</button>');
+    }else{
+      modal('数据库连接结果',
+        '<div class="badge bad">连接失败</div><div class="kv"><span class="k">结果</span><span>'+esc(d.message||'数据库连接失败')+'</span></div>'
+        +'<div class="errbox"><b>错误明细</b><br>'+esc(d.error||'—')+'<br>'+esc(d.detail||'')+'</div>'
+        +'<p class="tip">请检查：主机/端口是否正确、MySQL 服务是否启动、账号密码是否正确、PHP 是否已安装 pdo_mysql 扩展、宝塔数据库权限是否放行。修改后可重新测试。</p>',
+        '<button class="btn" onclick="closeModal()">返回修改配置</button>');
+    }
+  }catch(e){
+    $('stateText').textContent='测试请求失败'; $('initBtn').disabled=true;
+    modal('数据库连接结果','<div class="badge bad">请求失败</div><div class="errbox">'+esc(e.message||e)+'</div>','<button class="btn" onclick="closeModal()">关闭</button>');
+  }finally{ $('testBtn').disabled=false; }
+}
+
+/* U4：开始初始化后的全部检测与操作信息在一个弹窗内实时滚动日志 + 步骤状态 */
+function initShell(){
+  const stepsHtml=Object.keys(STEPS).map(n=>'<li id="st'+n+'"><span class="dot">'+n+'</span><span>'+esc(STEPS[n])+'</span><span class="st">待执行</span></li>').join('');
+  const tables=TABLES.length?TABLES.map(t=>'<span>'+esc(t.name)+' · '+esc(t.desc)+'</span>').join(''):'<span>subjects · 学科</span><span>grades · 年级</span><span>categories · 资源分类</span><span>resources · 资源主表</span><span>settings · 系统设置</span>';
+  modal('系统初始化',
+    '<ul class="steps">'+stepsHtml+'</ul>'
+    +'<div class="tables"><b>预计数据表清单（5 张）</b>'+tables+'</div>'
+    +'<div class="log" id="log">准备开始初始化…\n</div>',
+    '<span id="initFootNote" style="font-size:13px;color:var(--muted);margin-right:auto">正在执行，请稍候…</span><button class="btn ghost" id="initCloseBtn" onclick="closeModal()" disabled>关闭</button>');
+}
+function log(text,cls){
+  const el=$('log'); if(!el)return;
+  const line=document.createElement('div'); if(cls)line.className=cls; line.textContent=text; el.appendChild(line); el.scrollTop=el.scrollHeight;
+}
+function setStep(n,st){
+  const li=$('st'+n); if(!li)return; li.className=st;
+  li.querySelector('.st').textContent = {run:'进行中',ok:'通过',fail:'失败'}[st]||'待执行';
+  li.querySelector('.dot').textContent = st==='ok'?'✓':(st==='fail'?'!':n);
+}
+async function runInit(){
+  if(!validate()||initRunning) return;
+  initRunning=true; $('initBtn').disabled=true; $('testBtn').disabled=true;
+  initShell();
+  const cfg=collect(); let okAll=true;
+  try{
+    for(let n=1;n<=6;n++){
+      setStep(n,'run'); log('▶ 步骤 '+n+'/6：'+STEPS[n]);
+      const d=await post('api/init/step',Object.assign({step:n},cfg));
+      (d.lines||[]).forEach(t=>log('   '+t,/失败|错误|\[失败\]/.test(t)?'e':(/通过|完成/.test(t)?'s':'')));
+      if(!d.ok){ setStep(n,'fail'); okAll=false; log('✖ 步骤 '+n+' 失败：'+(d.error||'未知错误'),'e'); break; }
+      setStep(n,'ok');
+      if(d.entries&&d.entries.length){
+        $('initFootNote').textContent='初始化完成';
+        $('mFoot').insertAdjacentHTML('afterbegin','<div class="entries" id="entries"></div>');
+        $('entries').innerHTML=d.entries.map(e=>'<a class="btn" href="'+esc(e.url)+'">'+esc(e.label)+'</a>').join('');
+      }
+    }
+    if(okAll){ log('✔ 全部步骤完成，系统已就绪','s'); $('initFootNote').textContent='初始化完成（后台初始密码 admin123）'; }
+    else { log('初始化已中止，请根据上方失败明细修改配置后重试','e'); $('initFootNote').textContent='初始化失败，可关闭后重新测试连接'; }
+  }catch(e){ log('✖ 请求异常：'+(e.message||e),'e'); $('initFootNote').textContent='初始化异常'; }
+  finally{
+    initRunning=false; $('initCloseBtn').disabled=false; $('testBtn').disabled=false;
+    $('stateText').textContent = okAll?'初始化完成':'初始化未完成，可重试';
+    if(!okAll) $('initBtn').disabled=true;
+  }
+}
+async function boot(){
+  try{
+    const ctl=new AbortController(); const to=setTimeout(()=>ctl.abort(),1500);
+    const res=await fetch('api/init/status',{signal:ctl.signal}); clearTimeout(to);
+    const ct=((res.headers&&res.headers.get&&res.headers.get('content-type'))||'').toLowerCase();
+    if(!res.ok||!ct.includes('json')) throw new Error('no api');
+    const d=await res.json();
+    STEPS=d.steps||{1:'环境检测',2:'连接数据库 / 创建数据库',3:'创建数据表',4:'写入基础数据与演示资源',5:'写入系统配置',6:'初始化完成'};
+    TABLES=d.table_list||[];
+    if(d.ok&&d.site){
+      if(d.site.name)$('site_name').value=d.site.name;
+      if(d.site.footer_links)$('footer_links').value=d.site.footer_links;
+      if(d.site.contact_phone)$('contact_phone').value=d.site.contact_phone;
+    }
+    if(d.initialized){
+      const n=$('notice'); n.className='notice ok'; n.style.display='block';
+      n.innerHTML='系统已完成初始化，可以正常使用。<a href="index.html" style="color:#1a7a3c">前往前台</a> · <a href="admin.html" style="color:#1a7a3c">前往后台</a>。下方仍可重新测试连接或重新执行初始化（重复执行不会重复建表 / 重复写入演示数据）。';
+      $('stateText').textContent='系统已初始化';
+    }else if(d.config_exists){
+      const n=$('notice'); n.style.display='block';
+      n.textContent='检测到 config.json，但初始化标记为未完成。建议重新执行初始化以补齐数据。';
+    }
+    if(d.extensions&&d.extensions.pdo_mysql===false){
+      const n=$('notice'); n.style.display='block'; n.textContent='警告：当前 PHP 缺少 pdo_mysql 扩展，无法连接 MySQL，请先在宝塔中安装该扩展。';
+    }
+  }catch(e){
+    STEPS={1:'环境检测',2:'连接数据库 / 创建数据库',3:'创建数据表',4:'写入基础数据与演示资源',5:'写入系统配置',6:'初始化完成'};
+    TABLES=[{name:'subjects',desc:'学科'},{name:'grades',desc:'年级'},{name:'categories',desc:'资源分类'},{name:'resources',desc:'资源主表'},{name:'settings',desc:'系统设置'}];
+    const n=$('notice'); n.className='notice'; n.style.display='block';
+    n.innerHTML='<strong>无法连接后端接口</strong>：'+esc(e.message||e)+'。请确认已把部署包上传到宝塔、配置 Nginx 伪静态与 PHP 8.x（pdo_mysql），完成后刷新本页。';
+    $('stateText').textContent='后端未就绪';
+  }
+}
+boot();
+</script>
+</body>
+</html>
